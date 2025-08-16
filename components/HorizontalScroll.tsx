@@ -1,5 +1,6 @@
 import React, { useRef } from 'react';
 import { View, ScrollView, Pressable } from 'react-native';
+import { Feather, FontAwesome5, Ionicons } from "@expo/vector-icons";
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 
 interface Props {
@@ -28,13 +29,13 @@ const HorizontalScrollWithNav: React.FC<Props> = ({
     <View className={`flex-row items-center ${containerClassName}`}>
       {/* Left Arrow */}
       <Pressable
-        className="m-1 p-1 border border-gray-300 rounded-full"
+        className="m-1 p-1"
         onPress={() => {
           currentX = Math.max(0, currentX - scrollAmount);
           scrollBy(currentX);
         }}
       >
-        <FontAwesome name="chevron-left" size={12} color="#6b7280" />
+        <FontAwesome5 name="chevron-left" size={14} color="#6b7280" />
       </Pressable>
 
       {/* Scrollable Content */}
@@ -53,13 +54,13 @@ const HorizontalScrollWithNav: React.FC<Props> = ({
 
       {/* Right Arrow */}
       <Pressable
-        className="m-1 p-1 border border-gray-300 rounded-full"
+        className="m-1 p-1"
         onPress={() => {
           currentX = currentX + scrollAmount;
           scrollBy(currentX);
         }}
       >
-        <FontAwesome name="chevron-right" size={12} color="#6b7280" />
+        <FontAwesome5 name="chevron-right" size={14} color="#6b7280" />
       </Pressable>
     </View>
   );

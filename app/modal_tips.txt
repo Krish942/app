@@ -1,4 +1,0 @@
-modal setup
-1. state set karo modalvisible and setmodalvisible 
-2. button pe onpress f(x) ko set kro => setmodalvisible(true)
-3. modal component design karo like a page 

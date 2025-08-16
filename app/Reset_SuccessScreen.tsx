@@ -21,13 +21,14 @@ const Reset_SuccessScreen = () => {
       <Pressable
         onPress={() => router.replace('/Login')}
         style={{
-          backgroundColor: '#22c55e',
+          backgroundColor: '#3B82F6',
           marginTop: 40,
           width: 280,
           paddingVertical: 14,
           borderRadius: 6,
           alignItems: 'center',
         }}
+        android_ripple={{color: '#1d4ed8'}}
       >
         <Text style={{ color: '#fff', fontSize: 18, fontWeight: 'bold' }}>login</Text>
       </Pressable>

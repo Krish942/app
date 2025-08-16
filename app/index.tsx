@@ -8,19 +8,17 @@ export default function Index() {
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      router.replace("/Login");
+      router.replace("/Student_welcome_Screen");
     }, 2000);
   }, []);
   return (
-    <View className="flex-1 justify-center items-center">
-      <View className="flex-row items-center mb-6">
+    <View className="flex-1 justify-center bg-white items-center">
         <Image 
         source={require("../assets/images/Education_logo.png")}
-        className="w-32 h-20" 
+        className="w-70 h-20" 
+        resizeMode="contain"
+        fadeDuration={0}
         />
-      </View>
-      {/* <Text className="text-2xl font-bold">Education</Text> */}
-      {/* <Link href="/Login" className="">Login</Link> */}
     </View>
   
   );

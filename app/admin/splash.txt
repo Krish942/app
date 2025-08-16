@@ -1,0 +1,42 @@
+<View className="flex-1 justify-center items-center px-6">
+        <View className="bg-white rounded-2xl p-8 w-full max-w-sm shadow-lg items-center">
+          
+          {/* Welcome Image */}
+          <Image
+            source={{
+              uri: 'https://res.cloudinary.com/dncmzwtxb/image/upload/v1747758341/image_2_leaj8p.png',
+            }}
+            className="w-36 h-36 mb-4"
+            resizeMode="contain"
+          />
+
+          {/* Greeting Text */}
+          <Text className="text-2xl font-bold text-gray-800 mb-3 text-center">
+            👋 Hello, Admin!
+          </Text>
+          <Text className="text-sm text-gray-700 text-center mb-8 leading-relaxed">
+            Welcome to your centralized school management system, where you can
+            efficiently oversee and streamline daily operations. Stay in control
+            of student records, teacher performance, fee tracking, communication,
+            and more—all in one place!
+          </Text>
+
+          {/* Sign In Button */}
+          <Pressable
+            onPress={() => router.push('/Login')}
+            className="bg-blue-600 rounded-lg py-3 w-full items-center mb-3"
+            android_ripple={{ color: '#1e3a8a' }}
+          >
+            <Text className="text-white font-bold text-lg">Sign In</Text>
+          </Pressable>
+
+          {/* Sign Up Button */}
+          <Pressable
+            onPress={() => router.push('./Admin_signup')}
+            className="bg-blue-100 rounded-lg py-3 w-full items-center"
+            android_ripple={{ color: '#e5e7eb' }}
+          >
+            <Text className="text-blue-600 font-bold text-lg">Sign Up</Text>
+          </Pressable>
+        </View>
+      </View>

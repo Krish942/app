@@ -1,8 +1,9 @@
-import { View, Text, Image, TextInput, Pressable} from 'react-native'
+import { View, Text, Image, TextInput, Pressable , SafeAreaView, KeyboardAvoidingView, Platform } from 'react-native'
 import React from 'react';
 import { useState } from 'react';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import { Link, useRouter} from 'expo-router';
+import Glasscard from '../components/Glasscard'; // path apne hisaab se set karo
 import { Checkbox } from 'react-native-paper';
 
 const Login = () => {
@@ -17,88 +18,109 @@ const Login = () => {
   console.log("🔍 DEBUG: Login component rendered");
   
   return (
-    // 1st view ye pure page ka container hai
-    <View className='flex-col'>
-      <Text className="mt-20 ml-10 text-2xl ">Welcome back !</Text>
-      <Text className="text-sm ml-10 text-gray-500">Please enter your details to login</Text>
-      {/* 2nd container image ke liye */}
-      <View className="flex-row items-center justify-center mt-10 mb-10">
-        <Image 
-        source={require("../assets/images/Welcome_back_screen.png")} 
-        className="w-4/5 h-48"
+    <SafeAreaView className="flex-1 bg-gray-200">
+      {/* Background Image - Fixed Position */}
+      <Image
+        source={require('../assets/images/LMS_mandatory_bg.png')}
+        className="absolute bottom-0 right-0 w-64 h-64"
         resizeMode="contain"
-        style={{
-          maxWidth: 350,
-          maxHeight: 200,
-          aspectRatio: 16/9,
+        style={{ 
+          position: 'absolute',
+          bottom: 30,
+          right: -20,
+          width: 256,
+          height: 256,
+          zIndex: 1
         }}
-        // Figma images ke liye better quality
-        fadeDuration={0}
-        />
-      </View>
-      {/* 3rd container form ke liye */}
-      <View className="flex-col">
-        <Text className="mb-1 ml-5">Email </Text>
-        {/* icon aur input ko contain karne ke liye */}
-        <View className='flex-row items-center border w-64 p-1 ml-5 mb-1 px-3 rounded'
-          style={{width: 320, borderColor: '#E0E0E0', borderWidth: 1}}
-        >
-          <TextInput
-            className='flex-1'
-            placeholder="Enter your email"
-            value={email}
-            onChangeText={setEmail}
-            autoCapitalize='none'
-            placeholderTextColor="#BDBDBD"
-          />
-          <FontAwesome name="envelope" size={16} color="#888" />
-        </View>
-        <Text className='mb-1 ml-5'>Password </Text>
-          <View className='flex-row items-center border w-64 p-1 ml-5 mb-1 px-3 rounded'
-           style={{width: 320, borderColor: '#E0E0E0', borderWidth: 1}}>
-            <TextInput
-            className='flex-1'
-            placeholder="Enter your password"
-            value={password}
-            onChangeText={setPassword}
-            secureTextEntry={!showPassword}
-            placeholderTextColor="#BDBDBD"
-            />
-
-            <Pressable onPress={() => setShowPassword(!showPassword)}>
-            <FontAwesome name={showPassword ? "eye-slash" : "eye"} size={16} color="#888" />
+      />
+      
+      {/* Main Content Container with Keyboard Avoidance */}
+      <KeyboardAvoidingView 
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        className="flex-1"
+        keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 20}
+      >
+        <View className="flex-1 justify-center items-center px-4">
+          <Glasscard style={{ width: '100%', maxWidth: 400, height: 750, zIndex: 2 }}>
+            {/* Back Button */}
+            <Pressable
+              className="absolute top-8 left-8 p-2"
+              style={{marginLeft: -16}}
+              onPress={() => {
+                router.replace('/Student_welcome_Screen')
+              }}
+            >
+              <FontAwesome name="chevron-left" size={18} color="#6b7280" />
             </Pressable>
             
-  
-          </View>
-      {/* form close */}
-      </View>
-{/* remember me forgot pass */}
-      <View className='flex-row items-center justify-between w-64 ml-3 mb-2'>
-        <View className="flex-row items-center mr-24">
-          <Checkbox
-          status={isRemember? 'checked' : 'unchecked'}
-          onPress={()=> setIsPassword(!isRemember)}
-          color="#007AFF"
-          // style={{borderColor:}}
-          />
-          <Text className="text-s text-gray-500">Remember me</Text>
+            {/* Title - Centered */}
+            <Text className="text-2xl text-gray-800 font-semibold mt-16 mb-8 text-center" style={{marginLeft: -240}}>Login</Text>
+
+            {/* Form Container */}
+            <View className="w-full px-8">
+              {/* Email Input */}
+              <Text className="mb-2 text-gray-700 font-medium" style={{marginLeft: -22}}>Email</Text>
+              <View className='flex-row items-center border border-blue-300 p-1 rounded-lg mb-4 bg-white'
+               style={{marginLeft: -22, marginRight: 10, width: 295, height: 50}}>
+                <TextInput
+                  className='flex-1 px-3'
+                  placeholder="Enter your email"
+                  value={email}
+                  onChangeText={setEmail}
+                  autoCapitalize='none'
+                  placeholderTextColor="#BDBDBD"
+                />
+                <FontAwesome name="envelope" size={16} color="#888" style={{marginRight: 12}} />
+              </View>
+              
+              {/* Password Input */}
+              <Text className='mb-2 text-gray-700 font-medium' style={{marginLeft: -22}}>Password</Text>
+              <View className='flex-row items-center border border-blue-300 p-1 rounded-lg mb-2 bg-white'
+              style={{marginLeft: -22, width: 295, height: 50}}>
+                <TextInput
+                  className='flex-1 px-3'
+                  placeholder="Enter your password"
+                  value={password}
+                  onChangeText={setPassword}
+                  secureTextEntry={!showPassword}
+                  placeholderTextColor="#BDBDBD"
+                />
+                <Pressable onPress={() => setShowPassword(!showPassword)} style={{marginRight: 12}}>
+                  <FontAwesome name={showPassword ? "eye-slash" : "eye"} size={16} color="#888" />
+                </Pressable>
+              </View>
+            </View>
+
+            {/* Remember Me and Forgot Password */}
+            <View className='flex-row items-center justify-between w-full px-13 mb-8'>
+              <View className="flex-row items-center"
+              style={{marginLeft: -4}}>
+                <Checkbox
+                  status={isRemember? 'checked' : 'unchecked'}
+                  onPress={()=> setIsPassword(!isRemember)}
+                  color="#007AFF"
+                  theme={{ colors: { outline: '#E0E0E0' } }}
+                />
+                <Text className="text-base text-gray-700">Remember me</Text>
+              </View>
+              <Link href="/forgotPassword">
+                <Text className="text-base text-gray-500 ml-20">Forgot Password?</Text>
+              </Link>
+            </View>
+
+            {/* Login Button */}
+            <Pressable 
+              onPress={() => router.push('/Home_Screen')} 
+              className="bg-blue-500 py-4 rounded-lg w-full mx-8"
+              android_ripple={{ color: '#1d4ed8' }}
+            >
+              <Text className="text-white text-center text-lg font-bold">Login</Text>
+            </Pressable>
+          </Glasscard>
         </View>
-        <Link href="/forgotPassword">
-          <Text className="text-s text-gray-500">Forgot Password?</Text>
-        </Link>
-      </View>
-
-      <Pressable 
-        onPress={() => router.push('/Home_Screen')} 
-        className="bg-green-600 m-5 w-30 py-3 rounded-md"
-        style={{ width: 300, alignSelf: 'center'}}
-        >
-        <Text className="text-white text-center text-lg font-bold">Login</Text>
-      </Pressable>
-
-    </View>
+      </KeyboardAvoidingView>
+    </SafeAreaView>
   ) 
 }
 
-export default Login
+export default Login;

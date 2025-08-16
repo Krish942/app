@@ -9,8 +9,8 @@ const BottomBar: React.FC = () => {
   return (
     <View className='flex-row items-center justify-between px-4 py-3 h-16 border-t border-t-gray-300 bg-white'>
       <View className='flex-col items-center'>
-        <FontAwesome5 name="home" size={20} color="#22c55e"/>
-        <Text className='text-xs+1 font-thin'>Home</Text>
+      <FontAwesome5 name="home" size={20} color="#3b82f6"/>
+      <Text className='text-xs+1 font-thin'>Home</Text>
       </View>
 
       <View className='flex-col items-center'>
