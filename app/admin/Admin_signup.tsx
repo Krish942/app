@@ -46,7 +46,7 @@ const Admin_Splash = () => {
       {/* Content Section */}
       <View className="flex-1 px-8 items-center">
         <Text className="text-2xl font-semibold text-gray-800 mb-5 text-center"
-        style={{ marginLeft: -251, marginTop: -6 }}>
+        style={{ marginLeft: -250, marginTop: -6 }}>
           Sign up
         </Text>
         <View className="mb-4">
