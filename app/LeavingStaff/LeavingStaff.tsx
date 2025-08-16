@@ -356,7 +356,7 @@ const StaffLeavingScreen = () => {
           <TouchableOpacity>
             <Ionicons name="chevron-back-outline" size={20} color="#6B7280" />
           </TouchableOpacity>
-          <Text className="text-gray-700">Page 1 of 1</Text>
+          <Text className="text-gray-700">Page 1 of 2</Text>
           <TouchableOpacity>
             <Ionicons name="chevron-forward-outline" size={20} color="#6B7280" />
           </TouchableOpacity>
