@@ -1,7 +1,8 @@
 import React from 'react';
 import { View, Text, Image, Pressable } from 'react-native';
 import { router } from 'expo-router';
-
+import Constants from "expo-constants";
+const API_URL = Constants.expoConfig?.extra?.Expo_URL;
 const Reset_SuccessScreen = () => {
   return (
     <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#fff' }}>

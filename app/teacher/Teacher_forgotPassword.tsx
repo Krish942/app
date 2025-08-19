@@ -1,27 +1,46 @@
 import React, { useState } from 'react';
 import { View, Text, TextInput, Pressable, Image, SafeAreaView } from 'react-native';
-import { FontAwesome5, FontAwesome } from '@expo/vector-icons';
+import { FontAwesome, MaterialIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
+import Constants from "expo-constants";
+
+const API_URL = Constants.expoConfig?.extra?.Expo_URL;
 
 const TeacherForgotPassword = () => {
-  const [mobileNumber, setMobileNumber] = useState('');
+  const [email, setEmail] = useState('');
   const router = useRouter();
 
-  const handleSendOTP = () => {
-    // Add OTP sending logic here
-    console.log('Sending OTP to:', mobileNumber);
-    // Navigate to OTP verification screen
-    router.push('/teacher/TeacherOTP');
+  const handleSendOTP = async () => {
+    try {
+      const res = await fetch(`${API_URL}/api/auth/request-reset`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email }),
+      });
+
+      const data = await res.json();
+      if (res.ok) {
+        console.log("OTP Sent:", data);
+
+        // Pass email to OTP screen
+        router.push({
+          pathname: "/teacher/TeacherOTP",
+          params: { email },
+        });
+      } else {
+        alert(data.message || "Something went wrong!");
+      }
+    } catch (error) {
+      console.error("Forgot Password Error:", error);
+      alert("Server not reachable!");
+    }
   };
 
   return (
     <SafeAreaView className="flex-1 bg-white">
       {/* Header Section */}
       <View className="flex-row items-center p-4">
-        <Pressable
-          className="p-2"
-          onPress={() => router.back()}
-        >
+        <Pressable className="p-2" onPress={() => router.back()}>
           <FontAwesome name="chevron-left" size={18} color="#374151" />
         </Pressable>
       </View>
@@ -37,28 +56,29 @@ const TeacherForgotPassword = () => {
       </View>
 
       {/* Form Section */}
-      <View className="bg-blue-200 px-8 py-8 mx-3 mb-4" style={{marginTop: -8}}>
+      <View className="bg-blue-200 px-8 py-8 mx-3 mb-4" style={{ marginTop: -8 }}>
         <Text className="text-2xl font-semibold text-gray-800 mb-2">
           Forgot Password?
         </Text>
-        
+
         <Text className="text-gray-600 mb-6">
-          Enter your mobile number we'll send you a code reset your password
+          Enter your registered email and we’ll send you a code to reset your password
         </Text>
-        
-        {/* Mobile Number Input */}
+
+        {/* Email Input */}
         <View className="mb-6">
-          <Text className="text-gray-700 font-medium mb-2">Register Mobile Number</Text>
+          <Text className="text-gray-700 font-medium mb-2">Registered Email</Text>
           <View className="flex-row items-center bg-white rounded-lg border border-gray-200 px-4">
             <TextInput
-              value={mobileNumber}
-              onChangeText={setMobileNumber}
-              placeholder="Enter your number"
-              keyboardType="phone-pad"
+              value={email}
+              onChangeText={setEmail}
+              placeholder="Enter your email"
+              keyboardType="email-address"
+              autoCapitalize="none"
               className="flex-1 py-3 text-gray-700"
               style={{ fontSize: 16 }}
             />
-            <FontAwesome5 name="mobile-alt" size={16} color="#9CA3AF" />
+            <MaterialIcons name="email" size={18} color="#9CA3AF" />
           </View>
         </View>
 
@@ -75,7 +95,7 @@ const TeacherForgotPassword = () => {
         <View className="items-center">
           <Text className="text-gray-600">
             Back to{' '}
-            <Text 
+            <Text
               className="text-blue-500 font-medium"
               onPress={() => router.push('/teacher/TeacherLogin')}
             >

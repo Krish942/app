@@ -1,7 +1,10 @@
 import React, { useState } from 'react';
 import { View, Text, TextInput, Pressable, Image, SafeAreaView } from 'react-native';
-import { FontAwesome5, FontAwesome, Feather } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
+import { FontAwesome, Feather } from '@expo/vector-icons';
+import { useRouter, useLocalSearchParams } from 'expo-router';
+import Constants from "expo-constants";
+
+const API_URL = Constants.expoConfig?.extra?.Expo_URL;
 
 const TeacherResetPassword = () => {
   const [newPassword, setNewPassword] = useState('');
@@ -9,15 +12,33 @@ const TeacherResetPassword = () => {
   const [showNewPassword, setShowNewPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const router = useRouter();
+  const { email } = useLocalSearchParams(); // ✅ get email from params
 
-  const handleResetPassword = () => {
+  const handleResetPassword = async () => {
     if (newPassword === confirmPassword && newPassword.length >= 8) {
-      console.log('Password reset successful');
-      // Add password reset logic here
-      router.push('./Teacher_Reset_SuccessScreen');
+      try {
+        const res = await fetch(`${API_URL}/api/auth/reset-password`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            email,   // ✅ send email, not mobileNumber
+            newPassword,
+          }),
+        });
+
+        const data = await res.json();
+        if (res.ok) {
+          console.log("Password reset successful:", data);
+          router.push("/teacher/Teacher_Reset_SuccessScreen");
+        } else {
+          alert(data.message || "Reset failed!");
+        }
+      } catch (error) {
+        console.error("Reset Password Error:", error);
+        alert("Server not reachable!");
+      }
     } else {
-      console.log('Password validation failed');
-      // Add error handling
+      alert("Passwords do not match or invalid format!");
     }
   };
 
@@ -44,15 +65,15 @@ const TeacherResetPassword = () => {
       </View>
 
       {/* Form Section */}
-      <View className="bg-blue-200 px-8 py-8 mx-3 mb-4" style={{marginTop: -8}}>
+      <View className="bg-blue-200 px-8 py-8 mx-3 mb-4" style={{ marginTop: -8 }}>
         <Text className="text-2xl font-semibold text-gray-800 mb-2">
           Set new password
         </Text>
-        
+
         <Text className="text-gray-600 mb-6">
           Create a new password to securely update your account and regain access.
         </Text>
-        
+
         {/* New Password Input */}
         <View className="mb-4">
           <Text className="text-gray-700 font-medium mb-2">New password</Text>

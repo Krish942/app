@@ -11,7 +11,7 @@ import {
 } from 'react-native';
 import { Feather, MaterialIcons } from '@expo/vector-icons';
 import { Link } from 'expo-router';
-
+import Navbar from '@/components/Navbar';
 const UserManagementDashboard = () => {
   const [searchText, setSearchText] = useState('');
   const [activeTab, setActiveTab] = useState('Students');
@@ -109,62 +109,7 @@ const UserManagementDashboard = () => {
       <StatusBar barStyle="light-content" backgroundColor="#007BFF" />
 
       {/* HEADER */}
-      <View style={{ backgroundColor: '#007BFF' }} className="pb-3">
-        {/* Row 1: Menu + Dashboard + Bell + Profile */}
-        <View className="flex-row justify-between items-center px-4 pt-3">
-          <View className="flex-row items-center">
-            <Feather name="menu" size={20} color="white" />
-            <Text className="text-white text-lg font-medium ml-2">Dashboard</Text>
-          </View>
-          <View className="flex-row items-center">
-            <MaterialIcons name="notifications-none" size={22} color="white" />
-            <Image
-              source={{ uri: "https://res.cloudinary.com/durgk4dv2/image/upload/v1738405512/8cd82158601000a2cfc43895ba55e9b3_eqwymo.jpg" }}
-              className="w-7 h-7 rounded-full ml-3"
-            />
-          </View>
-        </View>
-
-        {/* Row 2: Back + Export/Download/Plus */}
-        <View className="flex-row justify-between items-center px-4 mt-3">
-          <TouchableOpacity>
-            <Feather name="chevron-left" size={24} color="white" />
-          </TouchableOpacity>
-          <View className="flex-row items-center">
-            <TouchableOpacity className="flex-row items-center border border-white px-3 py-2 rounded mr-2">
-              <Feather name="upload" size={16} color="white" />
-              <Text className="text-white text-sm font-medium ml-1">Export</Text>
-            </TouchableOpacity>
-            <TouchableOpacity className="border border-white p-2 rounded mr-2">
-              <Feather name="download" size={16} color="white" />
-            </TouchableOpacity>
-
-            {/* Plus icon link based on active tab */}
-            {activeTab === "Teachers" ? (
-              <Link
-                href="/UserAddTeacher/UserAddteacher"
-                className="border border-white p-2 rounded"
-              >
-                <Feather name="plus" size={16} color="white" />
-              </Link>
-            ) : activeTab === "Students" ? (
-              <Link
-                href="/UserAdd/UserAdd"
-                className="border border-white p-2 rounded"
-              >
-                <Feather name="plus" size={16} color="white" />
-              </Link>
-            ) : (
-              <Link
-                href="/UserStaffAdd/UserStaffAdd"
-                className="border border-white p-2 rounded"
-              >
-                <Feather name="plus" size={16} color="white" />
-              </Link>
-            )}
-          </View>
-        </View>
-      </View>
+      <Navbar/>
 
       {/* CONTENT */}
       <View className="flex-1 bg-gray-50">

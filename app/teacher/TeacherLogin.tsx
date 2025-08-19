@@ -1,7 +1,10 @@
 import React, { useState } from 'react';
-import { View, Text, TextInput, Pressable, Image, SafeAreaView } from 'react-native';
+import { View, Text, TextInput, Pressable, Image, SafeAreaView, Alert } from 'react-native';
 import { FontAwesome5, Feather, FontAwesome } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
+import Constants from "expo-constants";
+
+const API_URL = Constants.expoConfig?.extra?.Expo_URL;
 
 const TeacherLogin = () => {
   const [email, setEmail] = useState('');
@@ -10,8 +13,33 @@ const TeacherLogin = () => {
   const [rememberMe, setRememberMe] = useState(false);
   const router = useRouter();
 
-  const handleLogin = () => {
-    router.replace('/teacher/TeacherDashboard');
+  const handleLogin = async () => {
+    if (!email || !password) {
+      Alert.alert("Error", "Please enter both email and password");
+      return;
+    }
+
+    try {
+      const res = await fetch(`${API_URL}/api/auth/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
+      });
+
+      const data = await res.json();
+
+      if (res.ok) {
+        Alert.alert("Success", "Login successful!");
+        // Store token if needed
+        // await AsyncStorage.setItem("token", data.token);
+        router.replace('/teacher/TeacherDashboard');
+      } else {
+        Alert.alert("Login Failed", data.message || "Invalid credentials");
+      }
+    } catch (error) {
+      console.error("Login Error:", error);
+      Alert.alert("Error", "Something went wrong. Try again.");
+    }
   };
 
   return (
@@ -37,7 +65,7 @@ const TeacherLogin = () => {
       </View>
 
       {/* Login Form Section */}
-      <View className="bg-blue-200 px-8 py-8 mx-3 mb-4" style={{marginTop: -8}}>
+      <View className="bg-blue-200 px-8 py-8 mx-3 mb-4" style={{ marginTop: -8 }}>
         <Text className="text-2xl font-bold text-gray-800 mb-6">
           Login
         </Text>
@@ -51,6 +79,7 @@ const TeacherLogin = () => {
               onChangeText={setEmail}
               placeholder="Enter your email"
               keyboardType="email-address"
+              autoCapitalize="none"
               className="flex-1 py-3 text-gray-700"
               style={{ fontSize: 16 }}
             />
@@ -108,4 +137,4 @@ const TeacherLogin = () => {
   );
 };
 
-export default TeacherLogin; 
+export default TeacherLogin;

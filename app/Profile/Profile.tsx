@@ -11,7 +11,7 @@ import {
 } from 'react-native';
 import { Feather, MaterialIcons } from '@expo/vector-icons';
 import * as DocumentPicker from 'expo-document-picker';
-
+import NavBar from '../../app/components/NavBar'; // Assuming you have a NavBar component
 const ProfilePage = () => {
   const [fileName, setFileName] = useState('No file Chosen');
 
@@ -30,25 +30,7 @@ const ProfilePage = () => {
       <StatusBar barStyle="light-content" backgroundColor="#007BFF" />
 
       {/* Header */}
-      <View style={{ backgroundColor: '#007BFF' }} className="pb-3">
-             {/* Row 1: Menu + Dashboard + Bell + Profile */}
-             <View className="flex-row justify-between items-center px-4 pt-3">
-               <View className="flex-row items-center">
-                 <Feather name="menu" size={20} color="white" />
-                 <Text className="text-white text-lg font-medium ml-2">Dashboard</Text>
-               </View>
-               <View className="flex-row items-center">
-                 <MaterialIcons name="notifications-none" size={22} color="white" />
-                 <Image
-                   source={{ uri: "https://res.cloudinary.com/durgk4dv2/image/upload/v1738405512/8cd82158601000a2cfc43895ba55e9b3_eqwymo.jpg" }}
-                   className="w-7 h-7 rounded-full ml-3"
-                 />
-               </View>
-             </View>
-     
-             {/* Row 2: Back + Export/Download/Plus */}
-         
-           </View>
+      <NavBar/>
 
       {/* Form Content */}
       <ScrollView className="flex-1 px-4 py-4">

@@ -1,9 +1,8 @@
 import { View, Text, Image, Pressable, SafeAreaView } from 'react-native';
 import React, { useState } from 'react';
 import { useRouter } from 'expo-router';
-import Glasscard from '../components/Glasscard'; // path apne hisaab se set karo
+import Glasscard from '../components/Glasscard'; 
 import { Feather } from '@expo/vector-icons';
-
 const welcome_Screen = () => {
   const router = useRouter();
   const [showDropdown, setShowDropdown] = useState(false);
@@ -13,26 +12,25 @@ const welcome_Screen = () => {
     setSelectedRole(role);
     setShowDropdown(false);
   };
-
   const handleLoginPress = () => {
     if (selectedRole === '') {
       setShowDropdown(!showDropdown);
     } else {
-      // Navigate based on selected role
+    
       switch (selectedRole) {
-        case 'Student':
-          router.replace('/Login');
-          break;
-        case 'Teacher':
-          router.replace('/teacher/TeacherSplash');
-          break;
+        // case 'Student':
+        //   router.replace('/Login');
+        //   break;
+        // case 'Teacher':
+        //   router.replace('/teacher/TeacherSplash');
+        //   break;
         case 'Admin':
           router.replace('/admin/Admin_Splash');
           break;
         default:
           router.replace('/Login');
       }
-      // Reset selected role after navigation
+      
       setSelectedRole('');
     }
   };
@@ -79,20 +77,24 @@ const welcome_Screen = () => {
             {/* Dropdown Menu */}
             {showDropdown && (
               <View className="absolute top-full left-0 right-0 bg-white rounded-lg mt-1 shadow-lg border border-gray-200 z-10">
-                <Pressable
+
+
+                {/* <Pressable
                   onPress={() => handleRoleSelect('Student')}
                   className="px-4 py-3 border-b border-gray-100"
                   android_ripple={{ color: '#f3f4f6' }}
                 >
                   <Text className="text-gray-800 font-medium">Login as Student</Text>
-                </Pressable>
-                <Pressable
+                </Pressable> */}
+                {/* <Pressable
                   onPress={() => handleRoleSelect('Teacher')}
                   className="px-4 py-3 border-b border-gray-100"
                   android_ripple={{ color: '#f3f4f6' }}
                 >
                   <Text className="text-gray-800 font-medium">Login as Teacher</Text>
-                </Pressable>
+                </Pressable> */}
+
+
                 <Pressable
                   onPress={() => handleRoleSelect('Admin')}
                   className="px-4 py-3"
